@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>台股昇天 盤中監控 2026/11/12</title>
+<title>台股昇天 盤中監控 2026/12/14</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -78,15 +78,25 @@ select.sel{background:var(--bg3);color:var(--text);border:1px solid var(--border
   padding:8px 16px;border-radius:8px;font-size:12px;opacity:0;
   transition:opacity .3s;pointer-events:none;}
 .toast.show{opacity:1;}
+.kind-btns{display:flex;border:1px solid var(--border2);border-radius:8px;overflow:hidden;}
+.kind-btn{background:var(--bg3);color:var(--muted);border:0;padding:5px 14px;cursor:pointer;font-size:12px;font-weight:700;font-family:inherit;}
+.kind-btn+.kind-btn{border-left:1px solid var(--border2);}
+.kind-btn.active{background:var(--accent);color:#fff;}
+.kind-btn b{font-weight:400;opacity:.8;margin-left:4px;}
 .disc{padding:5px 14px;border-top:1px solid rgba(239,68,68,.12);
   font-size:10px;color:var(--muted);position:sticky;bottom:0;background:var(--bg);}
 </style>
 <script>if(location.protocol==='file:'){var s=document.createElement('script');s.src='http://127.0.0.1:8765/api/ping.js';s.onload=function(){location.replace('http://127.0.0.1:8765/'+(location.pathname.includes('/date/')?'date/':'')+location.pathname.split('/').pop())};document.head.appendChild(s);}</script>
 </head>
 <body>
+<!--MKT--><div style="background:#7f1d1d;color:#fecaca;padding:10px 16px;border-radius:8px;margin:0 0 12px;font-weight:700">🔴 0050 87.05，低於 60 日均線 102.47（2026-12-14）。大盤偏弱：回測顯示此時進場多半虧損，建議暫停新買進或減量。</div><!--/MKT-->
 
 <div class="top">
-  <div class="brand">📊 台股昇天 盤中監控<small>v1 ｜ 2026/11/12 ｜ 選股日 2026-11-12</small></div>
+  <div class="brand">📊 台股昇天 盤中監控<small>v1 ｜ 2026/12/14 ｜ 選股日 2026-12-14</small></div>
+  <div class="kind-btns">
+    <button class="kind-btn active" data-kind="個股" onclick="switchKind('個股')">個股<b>6</b></button>
+    <button class="kind-btn" data-kind="ETF" onclick="switchKind('ETF')">ETF<b>1</b></button>
+  </div>
   <div class="ctrls">
     <select class="sel" id="intSel" onchange="setInt(+this.value)">
       <option value="10" selected>10秒</option>
@@ -101,7 +111,7 @@ select.sel{background:var(--bg3);color:var(--text);border:1px solid var(--border
 </div>
 
 <div class="sum-bar">
-  <div class="chip"><span class="lbl">監控</span><span class="v blue" id="st-cnt">14</span></div>
+  <div class="chip"><span class="lbl">監控</span><span class="v blue" id="st-cnt">7</span></div>
   <div class="chip"><span class="lbl">盤中A</span><span class="v up"   id="st-a">0</span></div>
   <div class="chip"><span class="lbl">盤中B</span><span class="v warn" id="st-b">0</span></div>
   <div class="chip"><span class="lbl">上漲</span><span class="v up"   id="st-up">0</span></div>
@@ -112,8 +122,8 @@ select.sel{background:var(--bg3);color:var(--text);border:1px solid var(--border
 </div>
 
 <div class="info-bar">
-  <span>📋 選股結果來自 股票選股_v1.py ｜ 共 14 支 ｜ 資料日 2026-11-12 ｜ 產出 2026-11-12 17:56 ｜ 掃描 1989/2041 檔</span>
-  <span>底部放量突破:9　W底突破頸線:4　頭肩底突破頸線:2　旗形整理突破:1</span>
+  <span>📋 選股結果來自 股票選股_v1.py ｜ 共 7 支 ｜ 資料日 2026-12-14 ｜ 產出 2026-12-14 17:56 ｜ 掃描 2369/2417 檔</span>
+  <span>W底突破頸線:3　底部放量突破:2　頭肩底突破頸線:2</span>
   <span style="color:#f43f5e;margin-left:auto">⚠️ 僅供技術分析參考，不構成投資建議</span>
 </div>
 
@@ -152,25 +162,28 @@ select.sel{background:var(--bg3);color:var(--text);border:1px solid var(--border
 <script>
 // ── 選股資料 ────────────────────────────────
 const WATCHLIST = [
-  {id:"3691",name:"碩禾",market:"上櫃",pattern:"W底突破頸線",vr:6.11,neckline:"121.5",screenPrice:143.5,screenChg:5.9,avgVol:3240,industry:"光電業",scanDate:"2026-11-12",ma17:129.3994,ma17Sum16:2105.33},
-  {id:"6949",name:"沛爾生醫*-創",market:"上市",pattern:"W底突破頸線",vr:5.43,neckline:"40.85",screenPrice:40.95,screenChg:-8.49,avgVol:4371,industry:"生技醫療業",scanDate:"2026-11-12",ma17:39.5235,ma17Sum16:636.0},
-  {id:"2610",name:"華航",market:"上市",pattern:"W底突破頸線",vr:1.66,neckline:"21.05",screenPrice:22.8,screenChg:-2.98,avgVol:34453,industry:"航運業",scanDate:"2026-11-12",ma17:21.0853,ma17Sum16:337.9},
-  {id:"2471",name:"資通",market:"上市",pattern:"底部放量突破",vr:9.67,neckline:"59.8",screenPrice:64.7,screenChg:8.19,avgVol:1577,industry:"資訊服務業",scanDate:"2026-11-12",ma17:52.45,ma17Sum16:841.75},
-  {id:"6697",name:"東捷資訊",market:"上櫃",pattern:"底部放量突破",vr:4.26,neckline:"69.6",screenPrice:73.3,screenChg:7.01,avgVol:2398,industry:"資訊服務業",scanDate:"2026-11-12",ma17:54.6676,ma17Sum16:887.75},
-  {id:"4174",name:"浩鼎",market:"上櫃",pattern:"底部放量突破",vr:4.23,neckline:"60.5",screenPrice:64.9,screenChg:7.27,avgVol:1217,industry:"生技醫療業",scanDate:"2026-11-12",ma17:51.3376,ma17Sum16:820.74},
-  {id:"3701",name:"大眾控",market:"上市",pattern:"底部放量突破",vr:3.16,neckline:"69.4",screenPrice:69.5,screenChg:9.97,avgVol:6735,industry:"電腦及週邊設備業",scanDate:"2026-11-12",ma17:56.3,ma17Sum16:893.9},
-  {id:"2355",name:"敬鵬",market:"上市",pattern:"底部放量突破",vr:2.68,neckline:"56.3",screenPrice:60.7,screenChg:9.96,avgVol:14638,industry:"電子零組件業",scanDate:"2026-11-12",ma17:51.6618,ma17Sum16:825.35},
-  {id:"6425",name:"易發",market:"上櫃",pattern:"底部放量突破",vr:2.6,neckline:"84.8",screenPrice:85.4,screenChg:9.91,avgVol:1685,industry:"電機機械",scanDate:"2026-11-12",ma17:73.9235,ma17Sum16:1184.1},
-  {id:"1476",name:"儒鴻",market:"上市",pattern:"底部放量突破",vr:1.84,neckline:"360.0",screenPrice:369.0,screenChg:4.68,avgVol:2056,industry:"紡織纖維",scanDate:"2026-11-12",ma17:331.5,ma17Sum16:5314.5},
-  {id:"2548",name:"華固",market:"上市",pattern:"底部放量突破 / W底突破頸線",vr:1.67,neckline:"94.9",screenPrice:95.2,screenChg:0.74,avgVol:1236,industry:"建材營造",scanDate:"2026-11-12",ma17:92.1059,ma17Sum16:1473.9},
-  {id:"8099",name:"大世科",market:"上櫃",pattern:"底部放量突破 / 旗形整理突破",vr:1.9,neckline:"154.0",screenPrice:165.5,screenChg:9.97,avgVol:1529,industry:"資訊服務業",scanDate:"2026-11-12",ma17:115.5882,ma17Sum16:1899.0},
-  {id:"1477",name:"聚陽",market:"上市",pattern:"頭肩底突破頸線",vr:1.2,neckline:"198.75",screenPrice:215.5,screenChg:1.17,avgVol:1461,industry:"紡織纖維",scanDate:"2026-11-12",ma17:209.4706,ma17Sum16:3353.5},
-  {id:"4938",name:"和碩",market:"上市",pattern:"頭肩底突破頸線",vr:0.47,neckline:"88.6",screenPrice:92.2,screenChg:-4.16,avgVol:17556,industry:"電腦及週邊設備業",scanDate:"2026-11-12",ma17:100.6529,ma17Sum16:1609.1}
+  {id:"6743",name:"安普新",market:"上市",pattern:"W底突破頸線",vr:4.46,neckline:"32.1",screenPrice:35.45,screenChg:0.42,avgVol:1196,industry:"其他電子業",scanDate:"2026-12-14",ma17:31.7794,ma17Sum16:509.3,kind:"個股"},
+  {id:"6221",name:"晉泰",market:"上櫃",pattern:"W底突破頸線",vr:1.44,neckline:"45.4",screenPrice:45.55,screenChg:9.89,avgVol:6072,industry:"資訊服務業",scanDate:"2026-12-14",ma17:35.8824,ma17Sum16:578.45,kind:"個股"},
+  {id:"3029",name:"零壹",market:"上市",pattern:"W底突破頸線",vr:1.31,neckline:"138.0",screenPrice:150.0,screenChg:3.45,avgVol:7974,industry:"資訊服務業",scanDate:"2026-12-14",ma17:131.3824,ma17Sum16:2125.5,kind:"個股"},
+  {id:"4174",name:"浩鼎",market:"上櫃",pattern:"底部放量突破",vr:1.98,neckline:"109.5",screenPrice:116.5,screenChg:9.91,avgVol:2160,industry:"生技醫療業",scanDate:"2026-12-14",ma17:78.0118,ma17Sum16:1256.4,kind:"個股"},
+  {id:"3685",name:"元創精密",market:"上櫃",pattern:"底部放量突破",vr:1.73,neckline:"35.75",screenPrice:37.4,screenChg:6.25,avgVol:2779,industry:"電機機械",scanDate:"2026-12-14",ma17:30.6147,ma17Sum16:496.7,kind:"個股"},
+  {id:"6214",name:"精誠",market:"上市",pattern:"頭肩底突破頸線",vr:1.18,neckline:"176.25",screenPrice:189.0,screenChg:7.39,avgVol:1031,industry:"資訊服務業",scanDate:"2026-12-14",ma17:177.6471,ma17Sum16:2852.0,kind:"個股"},
+  {id:"00751B",name:"元大AAA至A公司債",market:"上櫃",pattern:"頭肩底突破頸線",vr:0.69,neckline:"30.41",screenPrice:31.19,screenChg:-0.26,avgVol:5379,industry:"ETF·債券",scanDate:"2026-12-14",ma17:30.7818,ma17Sum16:492.83,kind:"ETF"}
 ];
 const FM_TOKEN  = "";
 
 // ── 狀態 ────────────────────────────────────
-let watchlist  = WATCHLIST.map(s => ({...s}));
+// 個股 / ETF 分開監控：只載入目前類別
+let currentKind = '個股';
+const kindList = k => WATCHLIST.filter(s => (s.kind || '個股') === k).map(s => ({...s}));
+let watchlist  = kindList(currentKind);
+function switchKind(k) {
+  currentKind = k;
+  document.querySelectorAll('.kind-btn').forEach(b => b.classList.toggle('active', b.dataset.kind === k));
+  watchlist = kindList(k);
+  renderMon();
+  if (watchlist.length) refreshAll();
+}
 let lastData   = {};
 let lastSucc   = {};
 let histCache  = {};
@@ -330,6 +343,15 @@ function scoreIntra(chgPct, vr, vwapGap, dayHighGap) {
 }
 
 // ── 抓單支 ──────────────────────────────────
+// 報告資料日（MM/DD），標示「顯示哪一天的收盤」用
+const DATA_DAY = (() => { const m = /(?:資料日|選股日)\s*(\d{4})\D?(\d{2})\D?(\d{2})/.exec(document.body.textContent); return m ? m[2] + '/' + m[3] : '選股日'; })();
+// 開盤前（含 08:30 起試撮）：今天的報價但時間早於 09:00，價格都不是成交價
+function isPreopen(q) {
+  const t = new Date(Date.now() + 8 * 3600e3), ymd = t.toISOString().slice(0, 10).replace(/-/g, '');
+  if (!q || q.d !== ymd) return false;
+  return t.getUTCHours() < 9 || (!!q.t && q.t < '09:00:00');
+}
+
 async function fetchOne(id, rawQ) {
   const s = watchlist.find(x => x.id === id);
   if (!s) return;
@@ -339,6 +361,13 @@ async function fetchOne(id, rawQ) {
       throw new Error("即時報價暫不可用");
     }
     if (!q) throw new Error('無即時報價');
+    if (isPreopen(q) || (q.z === '-' && !(parseFloat(q.pz) > 0) && !(lastData[id] && lastData[id].price && !lastData[id]._wait))) {
+      const w = new Date(Date.now() + 8 * 3600e3).getUTCHours() < 9 ? '尚未開盤' : '尚無成交';
+      delete lastSucc[id];
+      lastData[id] = { price: s.screenPrice > 0 ? s.screenPrice : null, chgPct: s.screenPrice > 0 ? (s.screenChg || 0) : null, volK: null, vr: s.vr || null,
+                       _stale: true, _wait: w, _errMsg: w + '，顯示 ' + DATA_DAY + ' 收盤' };
+      return;
+    }
 
     const price = parseFloat(q.z) > 0 ? parseFloat(q.z)
                 : parseFloat(q.pz) > 0 ? parseFloat(q.pz) : 0;
@@ -387,7 +416,7 @@ async function fetchOne(id, rawQ) {
     else if (q.ex === 'tse') s.market = '上市';
 
   } catch(e) {
-    if (lastData[id] && lastData[id].price)
+    if (lastData[id] && lastData[id].price && !lastData[id]._wait)
       lastData[id] = { ...lastData[id], _stale: true, _errMsg: e.message };
     else if (s.screenPrice > 0)
       // 沒有即時報價時，顯示報表內的選股日資料，並在訊號欄標明，不留空白
@@ -450,6 +479,8 @@ function renderMon() {
       } else {
         freshHtml = `<span class="fresh-txt">${new Date(lastSucc[r.id]).toLocaleTimeString('zh-TW')}</span>`;
       }
+    } else if (d._wait) {
+      freshHtml = `<span style="color:var(--muted);font-size:10px;margin-left:4px">${d._wait}</span>`;
     } else if (d._stale) {
       freshHtml = `<span class="stale-txt">❌${d._errMsg||''}</span>`;
     }
@@ -520,6 +551,8 @@ async function refreshAll() {
     }
     const lu = document.getElementById('lastUpd');
     if (!watchlist.length) lu.textContent = '今日無符合個股';
+    else if (watchlist.every(s => (lastData[s.id]||{})._wait === '尚未開盤'))
+      lu.textContent = '尚未開盤，顯示 ' + DATA_DAY + ' 收盤（09:00 開盤後自動更新）｜' + new Date().toLocaleTimeString('zh-TW') + ' 已檢查';
     else if (Object.keys(batch).length) {
       const src = lastSources||{};
       const names = [src.mis?'MIS '+src.mis:'', src.yahoo?'Yahoo '+src.yahoo:'', src.cache?'暫存 '+src.cache:''].filter(Boolean).join('、');
@@ -546,5 +579,23 @@ function startAuto() {
 renderMon();
 startAuto();
 </script>
+
+<!--SPARK--><script>(function(){var D={"00751B":[[36,41,48,56,54,51,54,38,15,15,12,9,6,0,1,3,16,27,29,45,52,56,52,52,59,71,68,72,73,67,67,70,94,89,83,88,75,84,66,64,63,66,71,71,75,81,82,88,85,81,76,71,75,79,79,82,86,93,100,97],[47,47,46,46,45,45,45,44,43,41,38,36,34,32,30,28,27,26,26,25,25,25,25,25,26,30,33,36,40,44,48,52,57,61,65,68,70,72,72,73,74,74,74,74,75,75,76,77,78,77,76,76,75,75,75,76,77,79,81,82],[76,76,76,75,75,75,75,74,74,73,72,72,71,70,70,69,68,68,67,67,66,66,66,65,65,65,65,64,64,64,64,63,63,63,63,63,63,63,62,62,61,60,60,60,59,59,59,59,59,59,59,59,59,58,58,58,58,58,59,59]],"3029":[[29,31,24,43,35,35,29,32,27,32,30,28,27,27,23,21,31,32,36,31,33,27,29,30,38,51,49,42,42,40,32,25,18,17,20,43,64,56,70,54,39,35,19,7,5,19,11,13,16,39,64,56,70,99,100,99,85,96,85,96],[17,17,18,20,21,22,23,24,24,26,27,28,29,29,30,29,30,30,30,31,30,30,29,29,30,31,32,33,34,34,35,35,35,34,33,33,35,37,39,41,41,41,39,37,34,33,31,30,30,31,34,36,37,39,42,44,46,49,52,56],[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,7,8,8,9,10,10,10,10,10,11,11,12,12,13,13,13,14,14,14,15,15,16,17,18,18,19,19,19,19,20,20,20,20,21,21,22,23,24,25,26,27,28,29,30]],"3685":[[78,76,79,80,80,78,75,75,75,74,72,80,81,79,76,92,98,100,92,90,82,80,74,75,62,57,57,53,43,25,8,23,19,30,16,32,22,17,25,15,16,16,0,4,12,20,14,22,39,56,44,47,48,54,57,67,76,70,75,89],[85,85,85,84,84,84,83,82,81,80,80,79,79,79,78,79,79,80,81,82,82,82,82,82,81,80,79,78,76,73,68,65,61,57,52,49,45,41,37,34,31,28,24,21,19,18,17,18,19,21,22,24,24,26,29,31,35,38,41,47],[62,62,63,63,63,64,64,64,65,65,66,66,67,68,68,69,69,70,70,71,72,72,73,73,73,74,74,74,74,74,74,73,73,73,73,72,72,72,72,71,71,71,71,70,70,70,70,69,69,69,69,68,68,67,67,67,66,66,66,66]],"4174":[[0,0,1,2,3,2,5,5,8,8,12,15,20,18,23,28,30,31,35,34,37,37,34,29,29,30,28,30,26,26,22,24,24,23,24,26,31,33,39,44,51,58,57,49,43,45,47,45,38,44,51,43,50,58,67,63,72,82,89,100],[1,1,1,1,1,1,1,1,2,2,3,4,5,6,7,9,11,12,15,16,19,21,22,24,25,27,28,29,29,30,30,30,30,30,29,28,28,28,28,29,30,32,33,34,35,36,38,39,40,41,43,44,45,47,49,50,52,54,55,58],[4,4,4,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,5,5,5,6,6,6,7,7,7,7,8,8,8,8,8,9,9,9,9,10,10,10,11,12,12,13,13,13,14,14,15,15,16,16,16,17,18,18,19,20,21,22]],"6214":[[77,79,82,85,80,78,77,78,75,74,75,75,75,75,76,81,82,83,88,89,90,89,89,93,96,100,96,98,96,98,98,63,54,81,58,68,83,76,58,73,61,55,47,39,37,53,40,46,43,53,59,61,65,75,65,61,58,61,53,75],[67,68,70,71,72,73,74,74,75,76,76,76,77,77,77,77,78,78,79,79,80,80,81,82,83,84,85,87,88,89,91,90,88,88,87,86,85,84,83,82,80,77,74,71,67,65,61,58,57,57,56,56,56,55,55,55,54,54,54,56],[0,1,3,4,5,7,8,9,11,12,13,15,16,17,18,20,21,22,24,25,26,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,49,50,51,51,52,52,53,54,55,55,56,57,58,59,59,60,61]],"6221":[[27,31,29,41,39,37,41,44,47,39,39,36,35,38,35,33,46,59,57,51,60,56,50,48,62,77,79,70,66,82,74,90,72,66,77,82,93,89,91,99,80,63,48,41,36,39,39,39,36,49,62,72,75,75,67,67,65,67,83,100],[2,4,6,8,10,13,15,18,21,23,25,27,30,32,34,36,37,39,41,42,43,44,45,45,46,48,51,52,54,57,59,62,65,66,67,68,71,72,74,77,79,79,78,76,74,72,69,67,64,63,63,62,62,61,59,58,56,55,56,59],[0,0,0,1,1,1,2,2,3,3,3,4,4,5,5,5,6,6,7,7,8,9,9,9,10,11,12,12,13,14,14,15,16,17,18,18,19,20,21,22,23,24,24,25,25,26,26,26,27,27,28,29,30,31,31,32,33,34,35,36]],"6743":[[29,25,27,28,29,33,39,41,47,56,74,97,98,99,100,97,61,60,63,63,63,56,65,65,69,82,66,32,9,13,6,17,11,9,16,13,37,30,64,90,98,93,84,45,48,83,55,59,45,36,52,55,58,57,24,28,34,60,95,97],[13,16,19,20,22,23,25,26,28,30,34,38,43,47,51,56,58,59,62,64,66,67,69,71,72,75,75,73,68,63,57,52,47,44,42,39,37,35,36,37,39,40,41,39,40,45,47,50,52,53,56,58,61,62,62,59,56,54,54,55],[0,0,1,1,1,2,2,3,3,4,5,6,7,8,9,11,11,12,13,13,14,15,15,16,17,18,18,19,19,19,19,19,20,20,20,20,21,21,22,23,24,24,25,25,26,27,27,28,28,28,29,29,30,30,31,31,31,32,33,34]]},NS="http://www.w3.org/2000/svg",bg=(getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)||[0,0,0]).map(Number),light=(bg.length<4||bg[3]>0)&&bg[0]+bg[1]+bg[2]>400;
+function svg(g){var s=document.createElementNS(NS,"svg"),W=104,H=30,n=g[0].length-1;
+s.setAttribute("width",W);s.setAttribute("height",H);s.setAttribute("viewBox","0 0 "+W+" "+H);s.setAttribute("class","mini-k");s.setAttribute("role","img");
+s.setAttribute("aria-label","近60日走勢");var t=document.createElementNS(NS,"title");t.textContent="近60日：股價（"+(light?"黑":"白")+"）、MA17（橘）、MA95（藍）";s.appendChild(t);
+[[2,"#4b8ff0"],[1,"#f0a020"],[0,light?"#1d2733":"#e5edf8"]].forEach(function(p){var l=document.createElementNS(NS,"polyline"),a=[];
+g[p[0]].forEach(function(v,j){if(v!==null)a.push((1+j/n*(W-2)).toFixed(1)+","+(H-2-v/100*(H-4)).toFixed(1))});
+l.setAttribute("points",a.join(" "));l.setAttribute("fill","none");l.setAttribute("stroke",p[1]);l.setAttribute("stroke-width","1.4");s.appendChild(l)});return s}
+function code(e){var m=/wantgoo\.com\/stock\/(?:etf\/)?([0-9A-Za-z]+)/.exec(e.getAttribute("href")||"")||/openChart\(['"]?([0-9A-Za-z]+)/.exec(e.getAttribute("onclick")||"");return m?m[1].toUpperCase():null}
+function add(){document.querySelectorAll('a[href*="wantgoo.com/stock/"],td.name-cell[onclick]').forEach(function(e){
+var c=code(e),g=c&&D[c];if(!g)return;
+var card=e.classList.contains("card-link"),box=e.tagName==="TD"?e:card?(e.querySelector(".stock-name")||e):e.parentNode;
+if(box.querySelector(".mini-k"))return;
+if(box.tagName==="TD"){box.classList.add("mini-td");if(getComputedStyle(box).position==="static")box.style.position="relative"}else if(card)box.style.whiteSpace="nowrap";
+if(box===e||card)box.appendChild(svg(g));else e.after(svg(g))})}
+var st=document.createElement("style");st.textContent=".mini-k{display:inline-block;vertical-align:middle;margin-left:10px;background:"+(light?"transparent":"#0f1a2c")+";border-radius:4px;padding:1px;box-sizing:content-box}td.mini-td{padding-right:124px!important}td.mini-td>.mini-k{position:absolute;right:8px;top:50%;transform:translateY(-50%);margin:0}";document.head.appendChild(st);
+var q=0;function later(){if(!q){q=1;requestAnimationFrame(function(){q=0;add()})}}
+add();new MutationObserver(later).observe(document.body,{childList:true,subtree:true})})();</script><!--/SPARK-->
 </body>
 </html>
